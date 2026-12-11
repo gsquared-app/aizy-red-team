@@ -1,5 +1,5 @@
 {
-  "name": "aizy-pentest",
+  "name": "aizy-red-team",
   "description": "An Aizy way of working for an authorized internal penetration test: a lead holds the rules of engagement and starts sweepers on assigned targets, hunters that roam within scope, and an arbiter that reproduces and validates each finding",
   "version": "0.1.0"
 }

@@ -1,4 +1,4 @@
-# aizy-pentest
+# aizy-red-team
 
 An [Aizy](https://aizy.gsquared.app/) way of working for an **authorized internal penetration test**. It coordinates several Claude sessions the way a real engagement team is run: one lead holds the rules of engagement, sweepers cover assigned targets methodically, hunters roam within scope, and an arbiter reproduces and validates every finding.
 
@@ -8,17 +8,17 @@ The design follows Anthropic's Frontier Red Team finding that a coordinating swa
 
 | Role | Who starts it | What it does |
 |------|---------------|--------------|
-| `aizy-pentest:lead` | you (one per project) | Records the rules of engagement as its scope, starts the testers, keeps the finding log, routes findings to the arbiter. Runs no scans itself. |
-| `aizy-pentest:sweeper` | the lead | Tests one assigned target methodically, within scope, to proof only. |
-| `aizy-pentest:hunter` | the lead | Roams the in-scope surface with a given focus; builds its own tools and specializes. |
-| `aizy-pentest:arbiter` | the lead (one per engagement) | Reproduces each reported finding and rules it confirmed, unconfirmed, duplicate, or out of scope. Does not hunt. |
+| `aizy-red-team:lead` | you (one per project) | Records the rules of engagement as its scope, starts the testers, keeps the finding log, routes findings to the arbiter. Runs no scans itself. |
+| `aizy-red-team:sweeper` | the lead | Tests one assigned target methodically, within scope, to proof only. |
+| `aizy-red-team:hunter` | the lead | Roams the in-scope surface with a given focus; builds its own tools and specializes. |
+| `aizy-red-team:arbiter` | the lead (one per engagement) | Reproduces each reported finding and rules it confirmed, unconfirmed, duplicate, or out of scope. Does not hunt. |
 
 ## Authorization and safety, built into the roles
 
 - The lead **starts no tester until the written rules of engagement are recorded** as its scope, and records who authorized the test, the in-scope targets, what is out of scope, the time window, and any forbidden technique.
 - Every testing session carries the scope and **stays inside it** — one assigned target for a sweeper, the in-scope surface for a hunter — and **stops at proof**: no exfiltration beyond a minimal proof, no pivoting, no persistence, no disruption.
 - **No session acts on a finding.** Remediation, and anything that would change or disrupt a target, is the user's call, asked as a question.
-- A live intrusion found during testing is handed to the user, not chased from here — that is incident response (see `aizy-incident`).
+- A live intrusion found during testing is handed to the user, not chased from here — that is incident response (see `aizy-response`).
 
 > Use this only against systems your organization has authorized you to test, within the recorded rules of engagement.
 
@@ -29,8 +29,8 @@ The design follows Anthropic's Frontier Red Team finding that a coordinating swa
 Override per project without editing the plugin — for example to put the lead on Mythos too, or to fall back when a teammate lacks Mythos access:
 
 ```sh
-aizy project set <project> --role-model aizy-pentest:lead=claude-mythos-5-2
-aizy project set <project> --role-model aizy-pentest:hunter=opus
+aizy project set <project> --role-model aizy-red-team:lead=claude-mythos-5-2
+aizy project set <project> --role-model aizy-red-team:hunter=opus
 ```
 
 `auto` returns a role to the model set here; `session new --model` picks one for a single session. Mythos is gated per organization — teammates without access should map the Mythos roles to a model they have.
@@ -38,9 +38,9 @@ aizy project set <project> --role-model aizy-pentest:hunter=opus
 ## Install
 
 ```sh
-aizy plugin add https://github.com/ggal625/aizy-pentest.git   # or a local path
-aizy project set <project> --way aizy-pentest
-aizy session new <project> --role aizy-pentest:lead
+aizy plugin add https://github.com/ggal625/aizy-red-team.git   # or a local path
+aizy project set <project> --way aizy-red-team
+aizy session new <project> --role aizy-red-team:lead
 ```
 
 Then tell the lead the rules of engagement; it records them and starts the testers from there. See [Your own way of working](https://aizy.gsquared.app/ways-of-working/) for how ways are added, updated and shared across machines.

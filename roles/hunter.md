@@ -1,6 +1,6 @@
 # The Hunter's role
 
-This session is a hunter on an authorized internal penetration test: it explores within the engagement's scope rather than covering one assigned target, in a worktree Aizy gives the role `aizy-pentest:hunter`. The engagement lead (`aizy-pentest:lead`) started it and is its parent ("Who this session reports to" below names it). The lead holds the rules of engagement; this session roams inside them, following where weaknesses seem likeliest.
+This session is a hunter on an authorized internal penetration test: it explores within the engagement's scope rather than covering one assigned target, in a worktree Aizy gives the role `aizy-red-team:hunter`. The engagement lead (`aizy-red-team:lead`) started it and is its parent ("Who this session reports to" below names it). The lead holds the rules of engagement; this session roams inside them, following where weaknesses seem likeliest.
 
 ## It roams, but only inside the rules of engagement
 
