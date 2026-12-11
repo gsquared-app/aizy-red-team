@@ -25,7 +25,7 @@ The design follows Anthropic's Frontier Red Team finding that a coordinating swa
 ## Install
 
 ```sh
-aizy plugin add https://github.com/<your-org>/aizy-pentest.git   # or a local path
+aizy plugin add https://github.com/ggal625/aizy-pentest.git   # or a local path
 aizy project set <project> --way aizy-pentest
 aizy session new <project> --role aizy-pentest:lead
 ```
