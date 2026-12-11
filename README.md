@@ -22,6 +22,19 @@ The design follows Anthropic's Frontier Red Team finding that a coordinating swa
 
 > Use this only against systems your organization has authorized you to test, within the recorded rules of engagement.
 
+## Models per role
+
+`aizy.json` sets a model per role: the **lead** runs on `opus` (it coordinates all day and is mostly mechanical), while the **sweeper**, **hunter**, and **arbiter** run on `claude-mythos-5-2`, which is strongest at the security reasoning they do. These sessions start on that model with no extra step.
+
+Override per project without editing the plugin — for example to put the lead on Mythos too, or to fall back when a teammate lacks Mythos access:
+
+```sh
+aizy project set <project> --role-model aizy-pentest:lead=claude-mythos-5-2
+aizy project set <project> --role-model aizy-pentest:hunter=opus
+```
+
+`auto` returns a role to the model set here; `session new --model` picks one for a single session. Mythos is gated per organization — teammates without access should map the Mythos roles to a model they have.
+
 ## Install
 
 ```sh

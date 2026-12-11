@@ -9,9 +9,12 @@
       "keep": true,
       "group": true,
       "scope": true,
-      "hears": ["merged"],
+      "hears": [
+        "merged"
+      ],
       "name": "{project}-lead",
-      "icon": "shield"
+      "icon": "shield",
+      "model": "opus"
     },
     {
       "role": "sweeper",
@@ -19,14 +22,16 @@
       "new": "New Sweeper",
       "scope": true,
       "merge": false,
-      "icon": "wrench"
+      "icon": "wrench",
+      "model": "claude-mythos-5-2"
     },
     {
       "role": "hunter",
       "make": "Make Hunter",
       "new": "New Hunter",
       "merge": false,
-      "icon": "eye"
+      "icon": "eye",
+      "model": "claude-mythos-5-2"
     },
     {
       "role": "arbiter",
@@ -36,7 +41,8 @@
       "single": true,
       "keep": true,
       "merge": false,
-      "icon": "flag"
+      "icon": "flag",
+      "model": "claude-mythos-5-2"
     }
   ]
 }
