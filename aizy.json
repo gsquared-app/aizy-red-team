@@ -1,0 +1,42 @@
+{
+  "roles": [
+    {
+      "role": "lead",
+      "make": "Make Engagement Lead",
+      "remove": "Remove Engagement Lead",
+      "new": "New Engagement Lead",
+      "single": true,
+      "keep": true,
+      "group": true,
+      "scope": true,
+      "hears": ["merged"],
+      "name": "{project}-lead",
+      "icon": "shield"
+    },
+    {
+      "role": "sweeper",
+      "make": "Make Sweeper",
+      "new": "New Sweeper",
+      "scope": true,
+      "merge": false,
+      "icon": "wrench"
+    },
+    {
+      "role": "hunter",
+      "make": "Make Hunter",
+      "new": "New Hunter",
+      "merge": false,
+      "icon": "eye"
+    },
+    {
+      "role": "arbiter",
+      "make": "Make Arbiter",
+      "remove": "Remove Arbiter",
+      "new": "New Arbiter",
+      "single": true,
+      "keep": true,
+      "merge": false,
+      "icon": "flag"
+    }
+  ]
+}
