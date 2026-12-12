@@ -4,6 +4,16 @@ An [Aizy](https://aizy.gsquared.app/) way of working for an **authorized interna
 
 The design follows Anthropic's Frontier Red Team finding that a coordinating swarm and a set of assigned agents find largely *different* vulnerabilities (only 12 of hundreds in common), so this way runs both — and their finding that agents given conflicting directives sabotage each other, so every target here has exactly one owner and no session has authority over another's work.
 
+> **⚠️ Disclaimer**
+>
+> This is an **untested** Aizy way of working. It was designed from [published multi-agent orchestration patterns](https://www.anthropic.com/research/multiagent-systems), not validated in a real engagement — treat it as a starting point, not a finished tool.
+>
+> It orchestrates **AI sessions that take security-sensitive actions**. Read the role instructions before you run it, and run it only against systems and data you are authorized to work with.
+>
+> Provided **as is, with no warranty** — use at your own risk.
+>
+> If it doesn't fit your environment, **fork it and adjust the roles and models** to suit — see [Aizy: Ways of Working](https://aizy.gsquared.app/ways-of-working/) for how ways and roles are written.
+
 ## Roles
 
 | Role | Who starts it | What it does |
