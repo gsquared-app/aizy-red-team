@@ -48,7 +48,7 @@ aizy project set <project> --role-model aizy-red-team:hunter=opus
 ## Install
 
 ```sh
-aizy plugin add https://github.com/ggal625/aizy-red-team.git   # or a local path
+aizy plugin add https://github.com/gsquared-app/aizy-red-team.git   # or a local path
 aizy project set <project> --way aizy-red-team
 aizy session new <project> --role aizy-red-team:lead
 ```
