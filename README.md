@@ -23,6 +23,8 @@ The design follows Anthropic's Frontier Red Team finding that a coordinating swa
 | `aizy-red-team:hunter` | the lead | Roams the in-scope surface with a given focus; builds its own tools and specializes. |
 | `aizy-red-team:arbiter` | the lead (one per engagement) | Reproduces each reported finding and rules it confirmed, unconfirmed, duplicate, or out of scope. Does not hunt. |
 
+You start only the lead, the one role Aizy offers you; the lead starts the rest, and Aizy lists each under it. Sweepers and hunters work in worktrees of their own; the arbiter works in a folder of its own, with no git, and its rulings reach the record through the lead.
+
 ## Authorization and safety, built into the roles
 
 - The lead **starts no tester until the written rules of engagement are recorded** as its scope, and records who authorized the test, the in-scope targets, what is out of scope, the time window, and any forbidden technique.
@@ -54,3 +56,7 @@ aizy session new <project> --role aizy-red-team:lead
 ```
 
 Then tell the lead the rules of engagement; it records them and starts the testers from there. See [Your own way of working](https://aizy.gsquared.app/ways-of-working/) for how ways are added, updated and shared across machines.
+
+## Source
+
+Its source lives in Aizy's own repository, which is private, beside the Aizy code it depends on. Each Aizy release that changes it publishes it here, tagged with that release's version, so changes are made there and this repository takes no pull requests. To adjust it for your own use, fork it.

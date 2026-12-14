@@ -1,4 +1,5 @@
 {
+  "schema": 2,
   "roles": [
     {
       "role": "lead",
@@ -7,7 +8,6 @@
       "new": "New Engagement Lead",
       "single": true,
       "keep": true,
-      "group": true,
       "scope": true,
       "hears": [
         "merged"
@@ -18,8 +18,6 @@
     },
     {
       "role": "sweeper",
-      "make": "Make Sweeper",
-      "new": "New Sweeper",
       "scope": true,
       "merge": false,
       "icon": "wrench",
@@ -27,22 +25,17 @@
     },
     {
       "role": "hunter",
-      "make": "Make Hunter",
-      "new": "New Hunter",
       "merge": false,
       "icon": "eye",
       "model": "claude-mythos-5-2"
     },
     {
       "role": "arbiter",
-      "make": "Make Arbiter",
-      "remove": "Remove Arbiter",
-      "new": "New Arbiter",
       "single": true,
       "keep": true,
-      "merge": false,
       "icon": "flag",
-      "model": "claude-mythos-5-2"
+      "model": "claude-mythos-5-2",
+      "where": "folder"
     }
   ]
 }
